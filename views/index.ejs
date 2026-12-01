@@ -1,0 +1,28 @@
+<!--
+//SOURCE: Derived from CRUD_Part-1,
+//MEAN Stack Development.pptx (EJS Include Syntax), and Bootstrap Documentation -->
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<main class="container">
+  <div class="p-5 mb-4 bg-light rounded-3 border shadow-sm">
+    <div class="container-fluid py-3">
+      <h1 class="display-5 fw-bold text-primary"><i class="fa-solid fa-arrow-trend-up me-2"></i>Daily Trading Log</h1>
+      <p class="col-md-10 fs-4 text-muted">
+        Track your daily execution discipline, profit/loss metrics, and market strategies in one centralized application.
+      </p>
+      <hr class="my-4">
+      <a class="btn btn-primary btn-lg me-2" href="/trades/add" role="button">
+        <i class="fa-solid fa-plus me-1"></i> Log Today's Activity
+      </a>
+      <a class="btn btn-outline-secondary btn-lg" href="/trades" role="button">
+        <i class="fa-solid fa-table me-1"></i> View History
+      </a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

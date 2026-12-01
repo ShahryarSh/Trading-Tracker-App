@@ -1,0 +1,20 @@
+/* 
+// SOURCE: Derived from CRUD_Part-1,
+// Week1.pdf, Week3.pdf, and Week-2-b.pdf.
+*/
+
+/*Flexbox layout to keep the footer to the bottom of the viewport */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/*Custom styling for inline code elements */
+code {
+  background-color: #e9ecef;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  color: #0d6efd;
+}

@@ -1,5 +1,5 @@
-//SOURCE GROUNDING: Derived from CRUD_Part-1.txt (models/book.js) and
-//MongoDB.pptx / Class Lecture Transcripts (Mongoose Schema Architecture).
+//SOURCE: Derived from CRUD_Part-1 (models/book.js) and
+//MongoDB.pptx / Class Lecture  (Mongoose Schema Architecture).
 
 //Import the mongoose library to interact with NoSQL documents
 const mongoose = require('mongoose');

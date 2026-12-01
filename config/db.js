@@ -1,4 +1,4 @@
-//SOURCE GROUNDING: Derived from CRUD_Part-1.txt (config/db.js) and 
+//SOURCE: Derived from CRUD_Part-1 (config/db.js) and 
 //"Mastering .gitignore in Node.js Projects" for dotenv credential protection
 
 //Load environment variables from the root .env file into process.env
