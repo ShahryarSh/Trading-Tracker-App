@@ -1,0 +1,9 @@
+# Dependency directories
+node_modules/
+
+# Environment variables & DB credentials
+.env*
+
+# Logs & OS system files
+*.log
+.DS_Store
