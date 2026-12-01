@@ -1,0 +1,71 @@
+<!--SOURCE: Derived from CRUD_Part-1,,
+// Bootstrap Documentation, and Class Lecture-->
+
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fa-solid fa-list-check me-2"></i>Trading Journal</h2>
+    <a href="/trades/add" class="btn btn-success"><i class="fa-solid fa-plus me-1"></i> Log New Trade</a>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th class="text-center">Traded Today?</th>
+          <th>Ticker</th>
+          <th>Type</th>
+          <th class="text-end">P / L ($)</th>
+          <th>Notes & Strategy</th>
+          <th class="text-center" style="width: 160px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (TradeList.length === 0) { %>
+          <tr>
+            <td colspan="7" class="text-center py-4 text-muted">No trade logs found. Click <strong>Log New Trade</strong> to add your first entry!</td>
+          </tr>
+        <% } %>
+        <% TradeList.forEach(trade => { %>
+          <tr>
+            <td class="fw-bold"><%= trade.tradeDate %></td>
+            <td class="text-center">
+              <% if (trade.didTrade === 'Yes') { %>
+                <span class="badge bg-success">Yes</span>
+              <% } else { %>
+                <span class="badge bg-secondary">No</span>
+              <% } %>
+            </td>
+            <td><code><%= trade.ticker %></code></td>
+            <td><%= trade.tradeType %></td>
+            <td class="text-end fw-bold <%= trade.profitLoss > 0 ? 'text-success' : (trade.profitLoss < 0 ? 'text-danger' : 'text-muted') %>">
+              <%= trade.profitLoss >= 0 ? '+' : '' %>$<%= trade.profitLoss.toFixed(2) %>
+            </td>
+            <td><small class="text-muted"><%= trade.notes %></small></td>
+            <td class="text-center">
+              <a href="/trades/edit/<%= trade._id %>" class="btn btn-sm btn-outline-primary me-1">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </a>
+              <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete('<%= trade._id %>', '<%= trade.tradeDate %>')">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  function confirmDelete(id, date) {
+    if (confirm(`Are you sure you want to delete the trade entry for ${date}?`)) {
+      window.location.href = `/trades/delete/${id}`;
+    }
+  }
+</script>
+
+<%- include('../partials/footer') %>
